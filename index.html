@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShuttleSync · Mechanical simulator</title>
+<style>
+:root{--ink:#17333d;--muted:#658087;--line:#d9e6e2;--surface:#fff;--bg:#edf4f1;--teal:#097f72;--teal-dark:#0d4946;--mint:#e1f7ee;--gold:#ffbd62;--navy:#183b44}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,a,input{touch-action:manipulation}button{font:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.47}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #45beac;outline-offset:3px}header{background:white;border-bottom:1px solid var(--line)}.nav{max-width:1440px;margin:auto;padding:15px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:820;font-size:20px;letter-spacing:-.035em}.mark{width:40px;height:40px;border-radius:11px;background:var(--teal-dark);display:grid;place-items:center;color:#ceffeb;font-size:24px}.brand small{font-size:11px;display:block;font-weight:720;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.nav a{color:var(--teal);font-size:14px;text-decoration:none;font-weight:700}main{max-width:1440px;margin:0 auto;padding:24px 28px 40px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:20px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--teal);font-weight:800;margin-bottom:5px}h1{font-size:clamp(31px,4vw,45px);line-height:1.08;letter-spacing:-.045em;margin:0 0 7px}h2{margin:0;font-size:19px;letter-spacing:-.025em}h3{margin:0;font-size:17px;letter-spacing:-.015em}p{margin:0}.sub{color:var(--muted);font-size:15px}.badge{display:flex;align-items:center;gap:8px;color:#12664f;background:#e1f7ee;padding:8px 13px;border:1px solid #a6dacc;border-radius:30px;font-weight:750;font-size:13px;white-space:nowrap}.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:#20a880}.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}.stage-button{border:1px solid transparent;border-radius:9px;display:flex;align-items:center;gap:11px;padding:11px 12px;background:#f2f6f4;color:#607a81;text-align:left;min-height:54px}.stage-button .number{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#e5efeb;color:#53746c;font-size:13px}.stage-button strong{font-size:14px;line-height:1.2}.stage-button[aria-current=step]{background:var(--mint);border-color:#90d8c4;color:#075e54}.stage-button[aria-current=step] .number{background:var(--teal);color:white}.stage-button:hover:not([aria-current=step]){background:#e9f5f0}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:16px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 25px #224c3e08}.head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);gap:9px}.head small{font-size:12px;color:#64847e;white-space:nowrap}.pill{font-size:12px;color:var(--teal);background:var(--mint);padding:5px 9px;border-radius:6px;font-weight:760}.graphic{background:radial-gradient(ellipse at 50% 28%,#f4fbf8,#cfdfda)}.graphic svg{display:block;width:100%;height:auto}.graphic svg[hidden]{display:none}.view-toggle{display:flex;gap:3px;background:#edf4f1;padding:4px;border-radius:9px}.view-choice{border:0;border-radius:6px;padding:7px 10px;background:transparent;color:#607c79;font-size:13px;font-weight:720;white-space:nowrap}.view-choice[aria-pressed=true]{background:#fff;color:#086b60;box-shadow:0 1px 4px #18473918}.view-choice:hover{color:#086b60}.graphic .partLabel{paint-order:stroke;stroke:#d4eae0;stroke-width:3;stroke-linejoin:round}.graphic .partSub{paint-order:stroke;stroke:#d4eae0;stroke-width:2.5;stroke-linejoin:round}.cutaway{position:relative}.controls{padding:14px 20px;display:grid;gap:9px;border-bottom:1px solid var(--line)}.play-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.btn{font-size:14px;font-weight:700;background:white;border:1px solid #cbded9;color:var(--ink);padding:9px 13px;border-radius:8px;min-height:38px}.btn:hover:not(:disabled){background:#edf9f2;border-color:#8bcab8}.btn.primary{background:var(--teal);color:white;border-color:var(--teal);min-width:130px}.btn.primary:hover:not(:disabled){background:#066c62}.check{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;cursor:pointer;white-space:nowrap}.check input{accent-color:var(--teal);width:17px;height:17px}.progress-label{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.progress-track{height:6px;border-radius:10px;background:#e8efed;overflow:hidden}.progress-track>div{height:100%;border-radius:10px;background:linear-gradient(90deg,#12a48c,#68cdb2);width:0;transition:width .08s linear}.statusbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 16px}.metric{flex:1 1 120px;background:#f1f7f4;border-radius:9px;padding:11px 14px}.metric span{display:block;font-size:12px;color:var(--muted)}.metric strong{font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.right{display:grid;gap:16px}.court{background:#e0f0e9}.court svg{display:block;width:100%;height:auto}.caption{color:var(--muted);font-size:12px;padding:10px 16px;border-top:1px solid var(--line)}.explain{padding:18px 19px}.eyebrow2{font-size:12px;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}.explain h2{font-size:23px;line-height:1.15;margin-bottom:8px}.explain p{color:#48656b;font-size:15px}.physics{margin-top:15px;padding:14px;background:#f1f7f4;border-radius:10px;border-left:3px solid var(--teal)}.physics h3{font-size:15px;margin-bottom:5px}.physics p{font-size:14px;line-height:1.5}.legend{display:flex;flex-wrap:wrap;gap:8px 12px;padding:12px 16px;background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:10px;height:10px;border-radius:3px;display:inline-block}.details{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.details section{background:white;border:1px solid var(--line);border-radius:13px;padding:17px 19px}.details h3{margin-bottom:7px}.details p,.details li{color:#5b747a;font-size:14px}.details ol{padding-left:20px;margin:5px 0 0}.details li+li{margin-top:6px}.details a{color:var(--teal);font-weight:650;text-decoration:underline;text-underline-offset:2px}.tiny{font-size:12px;color:#6d8486;text-align:center;margin-top:22px}
+.highlight{opacity:0;transition:opacity .25s}.force-layer{pointer-events:none}.force-label{font-size:13px;font-weight:800;paint-order:stroke;stroke:#eaf7ef;stroke-width:4;stroke-linejoin:round}.partLabel{font-weight:750;fill:#2c5557;font-size:14px}.partSub{fill:#668280;font-size:11px}.partLine{fill:none;stroke:#789f98;stroke-width:1.5;stroke-dasharray:3 4}.roller-glyph{stroke:#87bcb0;stroke-width:4;stroke-linecap:round}.stage-button[aria-current=step] strong{font-weight:800}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.right{grid-template-columns:1fr 1fr;align-items:start}.graphic svg{max-height:465px}.court svg{max-height:320px}}@media(max-width:650px){main{padding:18px 12px}.nav{padding:12px 14px}.hero{flex-direction:column;align-items:start;gap:9px}.stepper{gap:4px;padding:6px}.stage-button{flex-direction:column;gap:5px;text-align:center;padding:6px 2px;min-height:58px}.stage-button strong{font-size:11px}.stage-button .number{width:23px;height:23px;flex-basis:23px}.right,.details{grid-template-columns:1fr}.head{padding:13px 12px}.head h2{font-size:16px}.head small{font-size:11px}.controls{padding:13px 12px}.statusbar{padding:0 12px 13px}.legend{padding:11px 12px}.hero .badge{font-size:12px}.check{font-size:13px}.btn{font-size:13px;padding:8px 10px}.btn.primary{min-width:110px}.explain{padding:15px}}
+@media(prefers-reduced-motion:reduce){.highlight,.progress-track>div{transition:none}}
+</style></head>
+<body>
+<header><div class="nav"><div class="brand"><div class="mark">S</div><div>ShuttleSync<small>Mechanical simulation lab</small></div></div><div class="nav-links" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:flex-end"><a href="analytics.html" style="padding:9px 13px;background:#e1f7ee;border:1px solid #a6dacc;border-radius:8px">AI analytics</a><a href="#research">Research basis</a></div></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">End-semester engineering project</p><h1>Shuttlecock feeder &amp; launcher</h1><p class="sub">Watch an original mobile robot concept serve virtual shuttles, and switch to the cutaway to see the physics.</p></div><span class="badge">Interactive concept simulator</span></section>
+<nav class="stepper" aria-label="Simulation stages" id="stepper">
+ <button class="stage-button" data-stage="0" aria-current="step"><span class="number">1</span><strong>Storage</strong></button>
+ <button class="stage-button" data-stage="1"><span class="number">2</span><strong>Feeding</strong></button>
+ <button class="stage-button" data-stage="2"><span class="number">3</span><strong>Roller contact</strong></button>
+ <button class="stage-button" data-stage="3"><span class="number">4</span><strong>Release</strong></button>
+ <button class="stage-button" data-stage="4"><span class="number">5</span><strong>Flight &amp; landing</strong></button>
+</nav>
+<div class="layout">
+ <section class="panel">
+  <div class="head"><h2>Robot simulation</h2><div class="view-toggle" role="group" aria-label="Simulation view"><button id="robotBtn" class="view-choice" aria-pressed="true">Robot view</button><button id="cutawayBtn" class="view-choice" aria-pressed="false">Cutaway</button></div></div>
+  <div class="controls">
+   <div class="play-row"><div class="buttons"><button class="btn primary" id="play">▶ Play cycle</button><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next stage</button><button class="btn" id="reset">Reset</button></div><div class="buttons"><label class="check"><input id="showForces" type="checkbox" checked> Show forces</label><label class="check"><input id="repeat" type="checkbox" checked> Continuous cycle</label></div></div>
+   <div class="progress-label"><span id="playState" aria-live="polite">Paused · choose a stage or play</span><span id="progressText">0% complete</span></div><div class="progress-track" role="progressbar" aria-label="Cycle progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div>
+  </div>
+  <div class="graphic cutaway">
+    <svg id="robotView" viewBox="0 0 820 440" role="img" aria-label="Isometric conceptual mobile badminton trainer, tall transparent shuttle magazine and guarded symbolic paired rollers">
+  <defs>
+   <linearGradient id="robotFloor" x2="0" y2="1"><stop stop-color="#d8eee5"/><stop offset="1" stop-color="#90bcb0"/></linearGradient>
+   <linearGradient id="robotDeck" x2="1" y2="1"><stop stop-color="#83bdb6"/><stop offset=".6" stop-color="#3e9b91"/><stop offset="1" stop-color="#1d716c"/></linearGradient>
+   <linearGradient id="robotSide" x2=".7" y2="1"><stop stop-color="#254b51"/><stop offset="1" stop-color="#142e35"/></linearGradient>
+   <linearGradient id="robotTube" x2="1" y2="0"><stop stop-color="#b8dcd9" stop-opacity=".6"/><stop offset=".23" stop-color="#fff" stop-opacity=".22"/><stop offset=".72" stop-color="#c4e2db" stop-opacity=".15"/><stop offset="1" stop-color="#85c2b7" stop-opacity=".7"/></linearGradient>
+   <linearGradient id="robotGuard" x2="1" y2="1"><stop stop-color="#e8fff9" stop-opacity=".43"/><stop offset="1" stop-color="#b1e2d8" stop-opacity=".2"/></linearGradient>
+   <radialGradient id="robotWheel"><stop stop-color="#b1c2c3"/><stop offset=".25" stop-color="#719294"/><stop offset=".28" stop-color="#20444b"/><stop offset=".84" stop-color="#2f5157"/><stop offset="1" stop-color="#132d34"/></radialGradient>
+   <pattern id="robotCourtGrid" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="skewX(-20)"><path d="M38 0H0V38" fill="none" stroke="#e8faf0" stroke-opacity=".28" stroke-width="1"/></pattern>
+   <filter id="robotShadow" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
+   <g id="robotBird"><path d="M-22 -13L0 -5V5L-22 13L-18 0Z" fill="#fafffa" stroke="#91b2a9" stroke-width="1.1"/><path d="M-21 -12L-18 0L-21 12M-13 -9L-10 0L-13 9M-6 -6L-4 0L-6 6" stroke="#a2c2b8" stroke-width=".9" fill="none"/><ellipse cx="3" cy="0" rx="6.2" ry="5.7" fill="#f4bd78" stroke="#bd884c" stroke-width=".8"/></g>
+   <g id="robotTire"><ellipse rx="24" ry="29" fill="#203239"/><ellipse cx="6" rx="23" ry="28" fill="#2a434a" stroke="#152b32" stroke-width="2"/><ellipse cx="8" rx="13" ry="17" fill="#54696c" stroke="#172c32" stroke-width="2"/><ellipse cx="9" rx="6" ry="8" fill="#9db0b0"/><path d="M-11 -23L-16 -17M-17 -9L-19 -2M-19 7L-15 14M-12 21L-7 25" stroke="#607476" stroke-width="3" stroke-linecap="round"/></g>
+   <g id="robotDiscGraphic"><circle r="29" fill="url(#robotWheel)" stroke="#79b5ad" stroke-width="2"/><circle r="21" fill="none" stroke="#739c9b" stroke-width="1.5"/><path d="M0 -22V-11M22 0H11M0 22V11M-22 0H-11M-15 -15L-8 -8M15 -15L8 -8M15 15L8 8M-15 15L-8 8" stroke="#a7cdc4" stroke-width="3.2" stroke-linecap="round"/><circle r="7" fill="#b4cac7" stroke="#24474d" stroke-width="2"/></g>
+  
+   <marker id="robotArrowBlue" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#356cbd"/></marker>
+   <marker id="robotArrowGold" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d78a22"/></marker>
+   <marker id="robotArrowTeal" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#087f72"/></marker>
+</defs>
+  <rect width="820" height="440" fill="url(#robotFloor)"/><rect width="820" height="440" fill="url(#robotCourtGrid)"/>
+  <path d="M0 315L820 93M100 440L820 244" stroke="#f4fffa" opacity=".42" stroke-width="2" fill="none"/>
+  <path d="M0 124L555 440M165 0L820 372" stroke="#f4fffa" opacity=".35" stroke-width="2" fill="none"/>
+  <ellipse cx="419" cy="363" rx="227" ry="56" fill="#164d44" opacity=".3" transform="rotate(11 419 363)" filter="url(#robotShadow)"/>
+  <!-- Mobile platform: stylized industrial concept, with no build dimensions. -->
+  <use href="#robotTire" transform="translate(208 320) skewY(11)"/>
+  <use href="#robotTire" transform="translate(488 284) skewY(11) scale(.85)"/>
+  <path d="M220 301L457 259L624 335L359 389Z" fill="url(#robotDeck)" stroke="#326b68" stroke-width="2"/>
+  <path d="M220 301L359 389V408L220 320Z" fill="url(#robotSide)" stroke="#183b42" stroke-width="1.5"/>
+  <path d="M359 389L624 335V354L359 408Z" fill="url(#robotSide)" stroke="#183b42" stroke-width="1.5"/>
+  <path d="M233 304L359 382L608 332" fill="none" stroke="#a0d9ce" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+  <use href="#robotTire" transform="translate(353 390) skewY(11)"/>
+  <use href="#robotTire" transform="translate(626 352) skewY(-11)"/>
+  <path id="robotBaseHighlight" class="highlight" d="M213 301L457 253L632 334L359 396Z" fill="none" stroke="#ffe498" stroke-width="4"/>
+  <!-- Sleek tower base and transparent storage cylinder. -->
+  <path d="M278 275L346 263L386 282L316 297Z" fill="#b8ded6" stroke="#46958d" stroke-width="1.5"/>
+  <path d="M278 275L316 297V316L278 293Z" fill="#258b80"/>
+  <path d="M316 297L386 282V300L316 316Z" fill="#246d66"/>
+  <rect x="293" y="52" width="71" height="217" rx="31" fill="url(#robotTube)" stroke="#78ada5" stroke-width="1.7"/>
+  <ellipse cx="328.5" cy="53" rx="37" ry="12" fill="#164b4e" stroke="#70c5b6" stroke-width="2"/>
+  <ellipse cx="328.5" cy="52" rx="28" ry="8" fill="#b8ded4" opacity=".68"/>
+  <path d="M300 65V260M357 65V260" stroke="#b5e0d7" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+  <g id="rStored0"><use href="#robotBird" transform="translate(328 91) rotate(90) scale(1.05)"/></g>
+  <g id="rStored1"><use href="#robotBird" transform="translate(328 139) rotate(90) scale(1.05)"/></g>
+  <g id="rStored2"><use href="#robotBird" transform="translate(328 187) rotate(90) scale(1.05)"/></g>
+  <g id="rStored3"><use href="#robotBird" transform="translate(328 235) rotate(90) scale(1.05)"/></g>
+  <path d="M293 55Q328 69 364 55V268Q328 283 293 268Z" fill="url(#robotTube)" opacity=".3"/>
+  <path d="M292 52Q328 68 365 52V65Q328 80 292 65Z" fill="#186f6a" stroke="#548b85"/>
+  <path d="M292 154Q328 167 365 154V164Q328 177 292 164Z" fill="#198d82" opacity=".96"/>
+  <path d="M292 257Q328 273 365 257V272Q328 286 292 272Z" fill="#186f6a" stroke="#548b85"/>
+  <rect id="robotMagHighlight" class="highlight" x="285" y="36" width="87" height="241" rx="39" stroke="#f7e5a2" stroke-width="4" fill="none"/>
+  <!-- Abstract feeder section; no internal actuator geometry. -->
+  <path d="M307 290L366 278L408 297L347 311Z" fill="#cce9df" stroke="#55a99a" stroke-width="1.3"/>
+  <path d="M347 311L408 297V312L347 327L307 307V290Z" fill="#2f7770" stroke="#27756b" stroke-width="1"/>
+  <path d="M326 294L377 303" stroke="#edfdf6" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <path id="robotFeedHighlight" class="highlight" d="M299 285L367 272L418 296L347 319Z" fill="#f8e7b6" fill-opacity=".25" stroke="#ffe6a0" stroke-width="3"/>
+  <!-- Symbolic paired rotating surfaces under a transparent concept cover. -->
+  <path d="M367 302L463 283L544 320L443 344Z" fill="#1e4149" stroke="#345f64" stroke-width="1.5"/>
+  <path d="M443 344L544 320V338L443 365L367 320V302Z" fill="#17353d" stroke="#244951" stroke-width="1.3"/>
+  <g transform="translate(432 312) rotate(-12) scale(1 .53)"><g id="robotRollerA"><use href="#robotDiscGraphic"/></g></g>
+  <g transform="translate(488 323) rotate(-12) scale(1 .53)"><g id="robotRollerB"><use href="#robotDiscGraphic"/></g></g>
+  <path d="M362 292L463 272L551 310L442 336Z" fill="url(#robotGuard)" stroke="#c7f0e5" stroke-width="2"/>
+  <path d="M362 292V313L442 354V336M551 310V332L442 354" fill="none" stroke="#92cec1" stroke-width="1.5"/>
+  <path id="robotRollHighlight" class="highlight" d="M357 289L463 267L558 309L443 340Z" fill="none" stroke="#ffe9a7" stroke-width="4"/>
+  <!-- Front release marker, schematic. -->
+  <path d="M525 334L619 284" stroke="#e7fff1" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <circle id="robotExitHighlight" class="highlight" cx="553" cy="318" r="20" fill="none" stroke="#ffe6a0" stroke-width="3"/>
+  <!-- Animated shuttle icon and educational force indicators. -->
+  <g id="robotMoving" opacity="0"><use href="#robotBird"/></g>
+  <g id="rGravity" opacity="0"><path d="M381 128V197" fill="none" stroke="#346cbe" stroke-width="3" stroke-linecap="round" marker-end="url(#robotArrowBlue)"/><text class="force-label" x="391" y="162" fill="#346cbe">Gravity</text></g>
+  <g id="rFriction" opacity="0"><path d="M446 306L521 329" stroke="#d78a22" stroke-width="3" stroke-linecap="round" marker-end="url(#robotArrowGold)"/><text class="force-label" x="490" y="294" fill="#a36621">Friction</text></g>
+  <g id="rRelease" opacity="0"><path d="M553 318L645 257" stroke="#087f72" stroke-width="3" marker-end="url(#robotArrowTeal)" stroke-linecap="round"/><text class="force-label" x="548" y="380" fill="#087f72">Upward release</text></g>
+  <!-- Leader labels clarify the robot features without building specifications. -->
+  <g>
+   <path d="M292 96L241 73H141" class="partLine"/><text class="partLabel" x="70" y="66">Tall magazine</text><text class="partSub" x="70" y="82">Visible shuttle stack</text>
+   <path d="M318 290L244 249H145" class="partLine"/><text class="partLabel" x="68" y="239">Feeding zone</text><text class="partSub" x="68" y="255">Symbolic transfer</text>
+   <path d="M477 276L489 230H572" class="partLine"/><text class="partLabel" x="580" y="225">Roller concept</text><text class="partSub" x="580" y="242">Transparent guard</text>
+   <path d="M624 352L669 290H702" class="partLine"/><text class="partLabel" x="672" y="274">Wheeled base</text><text class="partSub" x="672" y="290">Portable chassis</text>
+   <text x="19" y="24" fill="#315f57" font-size="11.5" font-weight="800">ISOMETRIC CONCEPT VIEW · SYMBOLIC COMPONENT MOTION</text>
+  </g>
+  </svg>
+
+  <svg id="machine" hidden viewBox="0 0 820 440" role="img" aria-label="Conceptual animated shuttlecock machine cutaway showing magazine, feed zone, twin-roller friction demonstration, and exit">
+   <defs>
+    <linearGradient id="case" x2="1" y2="1"><stop stop-color="#e9f7f3"/><stop offset="1" stop-color="#a5cfc6"/></linearGradient>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#cbddda"/><stop offset="1" stop-color="#829f9e"/></linearGradient>
+    <linearGradient id="rollerFill" x2=".8" y2="1"><stop stop-color="#2d6165"/><stop offset="1" stop-color="#173940"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#729a912b" stroke-width=".8"/></pattern>
+    <pattern id="guardPattern" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#709d981c" stroke-width="1"/></pattern>
+    <marker id="arrowTeal" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#087f72"/></marker>
+    <marker id="arrowGold" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d78a22"/></marker>
+    <marker id="arrowBlue" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#356cbd"/></marker>
+    <g id="shuttleIcon"><path d="M-25 -15L1 -6V6L-25 15L-21 0Z" fill="#fff" stroke="#80a59e" stroke-width="1.5"/><path d="M-25 -15L-21 0L-25 15M-18 -12L-13 0L-18 12M-9 -8L-6 0L-9 8" fill="none" stroke="#9ebfb7" stroke-width="1"/><path d="M-26 -15L-26 15" stroke="#d4e5df" stroke-width="2"/><ellipse cx="4" cy="0" rx="7" ry="6.5" fill="#ffbc62" stroke="#bd884c" stroke-width="1"/></g>
+   </defs>
+   <rect width="820" height="440" fill="url(#grid)"/>
+   <ellipse cx="350" cy="391" rx="296" ry="17" fill="#255149" opacity=".11"/>
+   <!-- Original diagrammatic housing; visual enclosure, not a fabrication drawing. -->
+   <rect x="63" y="365" width="586" height="25" rx="11" fill="#263e49"/>
+   <rect x="72" y="361" width="568" height="8" rx="4" fill="#118c80"/>
+   <g><circle cx="106" cy="390" r="19" fill="#26343d"/><circle cx="106" cy="390" r="8" fill="#8fa9a6"/><circle cx="601" cy="390" r="19" fill="#26343d"/><circle cx="601" cy="390" r="8" fill="#8fa9a6"/></g>
+   <rect x="97" y="185" width="531" height="174" rx="16" fill="url(#case)" stroke="#6c9e96" stroke-width="2"/>
+   <rect x="108" y="196" width="509" height="151" rx="10" fill="#eaf6f0" stroke="#b1d3ca" stroke-width="1"/>
+   <rect x="103" y="186" width="517" height="11" rx="5" fill="#0f9589"/>
+   <g fill="none" stroke="#75aca0" stroke-width="1.2" stroke-dasharray="4 5">
+    <rect x="114" y="237" width="158" height="101" rx="8"/>
+    <rect x="281" y="205" width="240" height="131" rx="12"/>
+    <rect x="530" y="237" width="79" height="101" rx="8"/>
+   </g>
+   <!-- Magazine: four stylized shuttle icons, shifting visually when a cycle begins. -->
+   <g id="magazine">
+    <rect x="118" y="36" width="104" height="171" rx="13" fill="#c3e4df" fill-opacity=".28" stroke="#78afa7" stroke-width="1.5"/>
+    <rect x="112" y="32" width="116" height="11" rx="5" fill="#0b9285"/>
+    <rect x="112" y="201" width="116" height="9" rx="4" fill="#0b9285"/>
+    <path d="M126 43V201M214 43V201" stroke="#79a6a1" stroke-width="5" stroke-linecap="round"/>
+    <g id="stored0"><use href="#shuttleIcon" transform="translate(170 77) rotate(90) scale(.8)"/></g>
+    <g id="stored1"><use href="#shuttleIcon" transform="translate(170 114) rotate(90) scale(.8)"/></g>
+    <g id="stored2"><use href="#shuttleIcon" transform="translate(170 150) rotate(90) scale(.8)"/></g>
+    <g id="stored3"><use href="#shuttleIcon" transform="translate(170 184) rotate(90) scale(.8)"/></g>
+   </g>
+   <rect id="magHighlight" class="highlight" x="108" y="28" width="124" height="188" rx="16" fill="none" stroke="#0fa68d" stroke-width="4"/>
+   <!-- Abstract feeding station. -->
+   <rect id="feedHighlight" class="highlight" x="111" y="233" width="165" height="110" rx="12" fill="#d9f4e8" fill-opacity=".4" stroke="#0fa68d" stroke-width="3"/>
+   <rect x="132" y="278" width="112" height="28" rx="14" fill="#b9d9d1" stroke="#6faaa0" stroke-width="1.5"/>
+   <path d="M148 292H229" stroke="#528a80" stroke-width="2.5" stroke-dasharray="5 6"/>
+   <path d="M170 211V247Q170 261 184 261H291" stroke="#8fbdb2" stroke-width="2" stroke-dasharray="6 6" fill="none" marker-end="url(#arrowTeal)"/>
+   <text x="191" y="329" text-anchor="middle" fill="#557e73" font-size="11" font-weight="700">SYMBOLIC TRANSFER</text>
+   <!-- Conceptual twin-roller contact zone, visibly enclosed. -->
+   <rect x="282" y="207" width="238" height="130" rx="11" fill="url(#guardPattern)" stroke="#8aafa8" stroke-width="1.2"/>
+   <rect id="rollerHighlight" class="highlight" x="278" y="202" width="246" height="139" rx="14" fill="none" stroke="#0fa68d" stroke-width="3.5"/>
+   <g id="topWheel" transform="translate(401 239)">
+    <circle r="32" fill="url(#rollerFill)" stroke="#4f8b83" stroke-width="2"/><circle r="25" fill="none" stroke="#6bb4a5" stroke-width="2" opacity=".8"/>
+    <g class="roller-glyph"><path d="M0 -24V-15M24 0H15M0 24V15M-24 0H-15"/><path d="M-18 -18L-11 -11M18 -18L11 -11M18 18L11 11M-18 18L-11 11"/></g>
+    <circle r="9" fill="url(#metal)" stroke="#183f47" stroke-width="2"/>
+   </g>
+   <g id="bottomWheel" transform="translate(401 305)">
+    <circle r="32" fill="url(#rollerFill)" stroke="#4f8b83" stroke-width="2"/><circle r="25" fill="none" stroke="#6bb4a5" stroke-width="2" opacity=".8"/>
+    <g class="roller-glyph"><path d="M0 -24V-15M24 0H15M0 24V15M-24 0H-15"/><path d="M-18 -18L-11 -11M18 -18L11 -11M18 18L11 11M-18 18L-11 11"/></g>
+    <circle r="9" fill="url(#metal)" stroke="#183f47" stroke-width="2"/>
+   </g>
+   <!-- Release zone represented by a non-functional opening symbol. -->
+   <rect id="exitHighlight" class="highlight" x="527" y="233" width="85" height="109" rx="11" fill="#d7f4e7" fill-opacity=".3" stroke="#0fa68d" stroke-width="3.5"/>
+   <path d="M560 255H590V289H560" transform="rotate(-26 575 272)" fill="#bbd9d2" stroke="#6ca69b" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M587 264L693 207" fill="none" stroke="#64a48f" stroke-width="2" stroke-dasharray="5 6" marker-end="url(#arrowTeal)"/>
+   <!-- One animated shuttle follows symbolic stages. -->
+   <g id="movingShuttle" opacity="0"><use href="#shuttleIcon"/></g>
+   <!-- Qualitative physics overlays. -->
+   <g id="gravityMachine" class="force-layer" opacity="0">
+    <path d="M245 105V175" stroke="#356cbd" stroke-width="3" marker-end="url(#arrowBlue)" stroke-linecap="round"/>
+    <text class="force-label" x="255" y="135" fill="#356cbd">Gravity</text>
+   </g>
+   <g id="frictionMachine" class="force-layer" opacity="0">
+    <path d="M360 270H445" stroke="#d78a22" stroke-width="3.5" marker-end="url(#arrowGold)" stroke-linecap="round"/>
+    <rect x="427" y="221" width="101" height="23" rx="6" fill="#fff9ed" stroke="#efd2a3"/>
+    <text x="477.5" y="237" fill="#a8661d" text-anchor="middle" font-size="12" font-weight="800">Friction acts</text>
+    <path d="M402 209A31 31 0 0 0 373 233" stroke="#087f72" stroke-width="2.5" fill="none" marker-end="url(#arrowTeal)"/>
+    <path d="M430 308A31 31 0 0 1 402 335" stroke="#087f72" stroke-width="2.5" fill="none" marker-end="url(#arrowTeal)"/>
+   </g>
+   <g id="releaseMachine" class="force-layer" opacity="0">
+    <path d="M606 244L704 190" stroke="#087f72" stroke-width="3" marker-end="url(#arrowTeal)" stroke-linecap="round"/>
+    <text class="force-label" x="627" y="177" fill="#087f72">Upward release</text>
+   </g>
+   <!-- Labels and leader lines. -->
+   <g>
+    <path class="partLine" d="M236 69H267"/><text class="partLabel" x="274" y="66">Storage magazine</text><text class="partSub" x="274" y="82">Shuttle inventory</text>
+    <path class="partLine" d="M190 230L188 160H265"/><text class="partLabel" x="274" y="155">Feeding zone</text><text class="partSub" x="274" y="170">One virtual shuttle is transferred</text>
+    <path class="partLine" d="M403 204V127H454"/><text class="partLabel" x="462" y="126">Twin-roller principle</text><text class="partSub" x="462" y="142">Opposing rotating surfaces</text>
+    <path class="partLine" d="M585 281L643 294"/><text class="partLabel" x="650" y="291">Exit</text><text class="partSub" x="650" y="307">Release direction</text>
+    <text x="103" y="423" fill="#5d7974" font-size="12" font-weight="700">PORTABLE TRAINER • ILLUSTRATIVE CUTAWAY</text>
+   </g>
+  </svg>
+  </div>
+  <div class="legend"><span><i class="dot" id="activeLegend" style="background:#e8bd53"></i>Active component</span><span><i class="dot" style="background:#356cbd"></i>Gravity</span><span><i class="dot" style="background:#d78a22"></i>Friction / air resistance</span><span><i class="dot" style="background:#b4dcd1"></i>Conceptual enclosure</span></div>
+  <div class="statusbar"><div class="metric"><span>Virtual shuttles remaining</span><strong id="stock">4</strong></div><div class="metric"><span>Completed cycles</span><strong id="cycles">0</strong></div><div class="metric"><span>Current phase</span><strong id="phase">Storage</strong></div></div>
+ </section>
+ <div class="right">
+  <section class="panel">
+   <div class="explain" id="explainer" aria-live="polite">
+    <div class="eyebrow2" id="explainEyebrow">STAGE 1 · STORAGE</div>
+    <h2 id="explainTitle">Shuttlecock inventory</h2>
+    <p id="explainText">The magazine stores several shuttlecocks so the concept can demonstrate repeat serving.</p>
+    <div class="physics"><h3 id="physicsTitle">Physics · Gravity</h3><p id="physicsText">Gravity acts downward on each shuttlecock. The storage enclosure supports them while they wait for the next cycle.</p></div>
+   </div>
+  </section>
+  <section class="panel">
+   <div class="head"><h2>Shuttle flight</h2><span class="pill" id="flightState">Waiting for release</span></div>
+   <div class="court">
+    <svg id="court" viewBox="0 0 500 265" role="img" aria-label="Conceptual court animation showing an illustrative shuttle trajectory, gravity and air resistance">
+     <defs>
+      <linearGradient id="courtBg" x2="0" y2="1"><stop stop-color="#edf8f4"/><stop offset="1" stop-color="#c1ded3"/></linearGradient>
+      <linearGradient id="floor" x2=".8" y2="1"><stop stop-color="#39917a"/><stop offset="1" stop-color="#236d5b"/></linearGradient>
+      <pattern id="net" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5V5" fill="none" stroke="#d2eeee" stroke-width=".7"/></pattern>
+      <marker id="courtBlue" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#356cbd"/></marker>
+      <marker id="courtGold" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d78a22"/></marker>
+     <g id="courtBird"><path d="M-25 -15L1 -6V6L-25 15L-21 0Z" fill="#fff" stroke="#80a59e" stroke-width="1.5"/><path d="M-25 -15L-21 0L-25 15M-18 -12L-13 0L-18 12M-9 -8L-6 0L-9 8" fill="none" stroke="#9ebfb7" stroke-width="1"/><ellipse cx="4" cy="0" rx="7" ry="6.5" fill="#ffbc62" stroke="#bd884c" stroke-width="1"/></g></defs>
+     <rect width="500" height="265" fill="url(#courtBg)"/>
+     <path d="M20 231L475 231L449 140L65 140Z" fill="#165344" opacity=".2" transform="translate(0 6)"/>
+     <path d="M20 231L475 231L449 140L65 140Z" fill="url(#floor)" stroke="#20695c" stroke-width="1.5"/>
+     <g stroke="#f1fff8" stroke-width="1.6" fill="none" opacity=".95"><path d="M35 222L461 222L442 147L75 147Z"/><path d="M65 165H447M49 205H456"/><path d="M124 147L98 222M195 147L182 222M307 147L316 222M380 147L403 222M250 147L250 222"/><path d="M55 185H187M313 185H452"/></g>
+     <path d="M250 80L262 145L262 220L250 146Z" fill="url(#net)" stroke="#588d84" stroke-width="1"/>
+     <path d="M250 80L262 145" stroke="#fff" stroke-width="2.5"/>
+     <path d="M250 77V149M262 142V222" stroke="#294c52" stroke-width="3" stroke-linecap="round"/>
+     <text x="250" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#4b756e">NET</text>
+     <g transform="translate(64 154)"><ellipse cx="0" cy="56" rx="27" ry="5" fill="#133f36" opacity=".24"/><circle cx="-15" cy="52" r="5" fill="#26343e"/><circle cx="15" cy="52" r="5" fill="#26343e"/><rect x="-23" y="45" width="46" height="8" rx="3" fill="#263e48"/><rect x="-18" y="13" width="36" height="34" rx="5" fill="#e8f2ef" stroke="#6a9e94"/><rect x="-18" y="13" width="36" height="6" rx="3" fill="#0f9788"/><rect x="0" y="23" width="18" height="11" rx="3" fill="#284b53"/><circle cx="5" cy="28" r="3" fill="#9ab8b3"/><circle cx="13" cy="28" r="3" fill="#9ab8b3"/><rect x="-11" y="-17" width="22" height="30" rx="3" fill="#b9ded7" fill-opacity=".6" stroke="#6bafa3"/><path d="M-12 -17H12M-12 13H12" fill="none" stroke="#11988b" stroke-width="3"/><path d="M-8 -13L0 -5L8 -13ZM-8 0L0 8L8 0Z" fill="#fff"/></g>
+     <text x="64" y="225" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">TRAINER</text>
+     <path id="flightPath" d="M87 181 C148 57 258 24 333 76 C371 102 388 154 394 202" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-dasharray="5 7" opacity=".65"/>
+     <path id="flightTrail" d="M87 181 C148 57 258 24 333 76 C371 102 388 154 394 202" pathLength="1" fill="none" stroke="#ffce75" stroke-width="4" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/>
+     <g id="courtLanding" opacity="0"><ellipse cx="394" cy="202" rx="20" ry="7" fill="#ffe2a2" opacity=".35"/><ellipse cx="394" cy="202" rx="11" ry="4" stroke="#fff8df" stroke-width="2" fill="none"/><text x="393" y="191" font-size="11" font-weight="800" text-anchor="middle" fill="#fff9e3">LANDED</text></g>
+     <g id="courtShuttle" opacity="0"><use href="#courtBird" transform="scale(.55)"/></g>
+     <g id="courtForces" opacity="0">
+      <path id="gravFlight" d="" fill="none" stroke="#356cbd" stroke-width="2.7" marker-end="url(#courtBlue)" stroke-linecap="round"/>
+      <path id="dragFlight" d="" fill="none" stroke="#d78a22" stroke-width="2.7" marker-end="url(#courtGold)" stroke-linecap="round"/>
+     </g>
+     <g transform="translate(14 20)" font-size="11" font-weight="750"><rect width="138" height="42" rx="6" fill="#f6fcf9" fill-opacity=".92"/><path d="M11 13H28" stroke="#356cbd" stroke-width="2.4"/><text x="34" y="17" fill="#356cbd">Gravity</text><path d="M11 29H28" stroke="#d78a22" stroke-width="2.4"/><text x="34" y="33" fill="#a76521">Air resistance</text></g>
+     <text x="14" y="253" fill="#48776c" font-weight="700" font-size="11">ILLUSTRATIVE FLIGHT · NO MEASURED DISTANCES</text>
+    </svg>
+   </div>
+   <p class="caption">The path steepens as the shuttle slows in the air. Arrows show force directions, not magnitudes.</p>
+  </section>
+ </div>
+</div>
+<div class="details" id="research">
+ <section><h3>What the simulator demonstrates</h3><p>The robot view and cutaway show the same animated functional stages: storage, transfer, frictional contact, release and aerodynamic flight. The compact mobile robot view is an original conceptual interpretation. This is a teaching aid, not an engineering validation or build plan: the illustrated shapes, timings and path are not measured machine parameters.</p></section>
+ <section><h3>Research basis</h3><ol><li><a href="https://www.jstage.jst.go.jp/article/jsmeshd/2011/0/2011_72/_article/-char/en" target="_blank" rel="noopener">Study on Launcher Performance of Badminton Machine with Rollers</a> (2011) — frictional roller principle.</li><li><a href="https://orbi.uliege.be/handle/2268/173879" target="_blank" rel="noopener">Shuttlecock Dynamics</a> (2012) — strong drag and steep descending flight.</li><li><a href="https://research.aston.ac.uk/en/publications/aerodynamic-properties-of-badminton-shuttlecock/" target="_blank" rel="noopener">Aerodynamic Properties of Badminton Shuttlecock</a> (2009) — feather and synthetic shuttle aerodynamics.</li></ol></section>
+</div>
+<footer class="tiny">ShuttleSync · Mechanical physics demonstration</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), stageButtons=[...document.querySelectorAll('[data-stage]')];
+const phases=[
+ {name:'Storage',title:'Shuttlecock inventory',text:'The magazine stores multiple shuttlecocks. For each virtual serving cycle, one item is selected from the stored inventory.',physics:'Gravity and support',principle:'Gravity acts downward on a shuttlecock, while the storage enclosure supports it. The stored shuttles remain at rest until a transfer event.'},
+ {name:'Feeding',title:'One shuttle moves to the feeding zone',text:'A single virtual shuttle leaves the storage magazine and moves toward the next functional block. The dotted path represents the transfer concept rather than a particular feed mechanism.',physics:'Change from rest to motion',principle:'A net force changes an object’s state of motion. This stage represents controlled movement and separation of one shuttle from the stored group.'},
+ {name:'Roller contact',title:'Rotation transfers motion',text:'Opposing rotating surfaces illustrate the twin-roller principle. The moving shuttle icon and rotating marks show the symbolic contact event.',physics:'Friction and energy transfer',principle:'Friction at moving surfaces transfers mechanical energy into translational motion. The arrow indicates motion, not a measured force.'},
+ {name:'Release',title:'The shuttle is released upward',text:'The upward release arrow in both views matches the initial direction shown in the court animation. The exit symbol represents the transition to free flight, not a specified mechanical arrangement.',physics:'Initial velocity and Newton’s laws',principle:'The illustrated release has forward and upward components of motion. After contact ends, gravity and air resistance change that motion. No physical launch angle or exit speed is calculated.'},
+ {name:'Flight',title:'The shuttle crosses the net',text:'Observe the illustrative trajectory and the direction of the two forces in flight. The shuttle slows and the later portion curves more steeply down toward the court.',physics:'Gravity and aerodynamic drag',principle:'Gravity acts vertically downward. Air resistance acts opposite the direction of motion, and is particularly important for the wide, light shuttlecock. This produces a path unlike a simple vacuum parabola.'}
+];
+const durations=[1250,2200,2200,1400,3100], total=durations.reduce((a,b)=>a+b,0);
+let stage=0,t=0,playing=false,raf=null,last=null,stock=4,cycles=0,finished=false,consumed=false,preview=false;
+const motion=$('movingShuttle'),path=$('flightPath'),len=path.getTotalLength();
+const opacity=(id,v)=>$(id).setAttribute('opacity',v?'1':'0');
+function smooth(p){return p*p*(3-2*p)}
+function blend(a,b,p){return a+(b-a)*p}
+function setMove(x,y,a=0,visible=true){motion.setAttribute('transform','translate('+x+' '+y+') rotate('+a+')');motion.setAttribute('opacity',visible?'1':'0')}
+function flight(p,active){
+ let point=path.getPointAtLength(p*len),after=path.getPointAtLength(Math.min(len,p*len+1.4)),before=path.getPointAtLength(Math.max(0,p*len-1.4));
+ let dx=after.x-before.x,dy=after.y-before.y,angle=Math.atan2(dy,dx)*180/Math.PI;
+ $('courtShuttle').setAttribute('transform','translate('+point.x+' '+point.y+') rotate('+angle+')');
+ opacity('courtShuttle',active);opacity('flightTrail',active);
+ $('flightTrail').setAttribute('stroke-dashoffset',String(1-p));opacity('courtLanding',active&&p>=.997);
+ let show=active&&p<.97&&p>.08&&$('showForces').checked;
+ opacity('courtForces',show);
+ if(show){let m=Math.hypot(dx,dy)||1,ux=dx/m,uy=dy/m;
+ $('gravFlight').setAttribute('d','M'+point.x+' '+(point.y+7)+'L'+point.x+' '+(point.y+34));
+ $('dragFlight').setAttribute('d','M'+(point.x-ux*9)+' '+(point.y-uy*9)+'L'+(point.x-ux*34)+' '+(point.y-uy*34));
+ }
+}
+function renderRobot(p,q,visibleStock,settle,show){
+ const isos=['robotMagHighlight','robotFeedHighlight','robotRollHighlight','robotExitHighlight'];
+ isos.forEach((id,i)=>$(id).style.opacity=stage===i?'1':'0');
+ $('robotBaseHighlight').style.opacity=stage===4?'0.5':'0';
+ opacity('rGravity',show&&stage===0);opacity('rFriction',show&&stage===2&&p>.27&&p<.76);opacity('rRelease',show&&stage===3);
+ for(let i=0;i<4;i++){opacity('rStored'+i,i>=4-visibleStock);$('rStored'+i).setAttribute('transform','translate(0 '+(settle*48/36)+')')}
+ let x=0,y=0,a=0,vis=false;
+ if(stage===1){let u=Math.min(1,p*2);if(u<.65){let k=smooth(u/.65);x=328;y=blend(235,287,k);a=blend(90,12,k)}else{let k=smooth((u-.65)/.35);x=blend(328,395,k);y=blend(287,309,k);a=12}vis=true}
+ else if(stage===2){x=blend(395,521,q);y=blend(309,334,q);a=12;vis=true}
+ else if(stage===3){x=blend(521,647,q);y=blend(334,262,q);a=blend(12,-30,Math.min(1,p*3));vis=p<.97}
+ $('robotMoving').setAttribute('transform','translate('+x+' '+y+') rotate('+a+') scale(.85)');opacity('robotMoving',vis);
+ const rot=stage===2?p*560:stage===3?560+p*90:stage===4?650:0;
+ $('robotRollerA').setAttribute('transform','rotate('+(-rot)+')');$('robotRollerB').setAttribute('transform','rotate('+rot+')');
+}
+function selectView(robot){
+ $('robotView').toggleAttribute('hidden',!robot);$('machine').toggleAttribute('hidden',robot);
+ $('activeLegend').style.background=robot?'#e8bd53':'#0fa68d';$('robotBtn').setAttribute('aria-pressed',String(robot));$('cutawayBtn').setAttribute('aria-pressed',String(!robot));
+}
+$('robotBtn').onclick=()=>selectView(true);$('cutawayBtn').onclick=()=>selectView(false);
+function render(){
+ const p=finished?1:Math.max(0,Math.min(1,t/durations[stage])),q=smooth(p);
+ const activeIds=['magHighlight','feedHighlight','rollerHighlight','exitHighlight'];
+ activeIds.forEach((id,i)=>$(id).style.opacity=stage===i?'1':'0');
+ const show=$('showForces').checked;
+ opacity('gravityMachine',show&&stage===0);opacity('frictionMachine',show&&stage===2&&p>.27&&p<.76);opacity('releaseMachine',show&&stage===3);
+ const visibleStock=Math.max(0,Math.min(4,stock-(preview&&stage>=1&&!consumed?1:0)));
+ const settle=stage===1?-36*(1-smooth(Math.max(0,Math.min(1,(p-.30)/.70)))):0;
+ for(let i=0;i<4;i++){opacity('stored'+i,i>=4-visibleStock);$('stored'+i).setAttribute('transform','translate(0 '+settle+')')}
+ if(stage===0){setMove(0,0,0,false)}
+ else if(stage===1){
+   let u=Math.min(1,p*2);let x,y,a;
+   if(u<.65){let k=smooth(u/.65);x=170;y=blend(184,263,k);a=blend(90,0,k)}
+   else{let k=smooth((u-.65)/.35);x=blend(170,261,k);y=blend(263,272,k);a=0}
+   setMove(x,y,a,true);
+ }else if(stage===2){setMove(blend(260,514,q),272,0,true)}
+ else if(stage===3){setMove(blend(514,682,q),blend(272,196,q),blend(0,-25,Math.min(1,p*3)),p<.96)}
+ else setMove(0,0,0,false);
+ renderRobot(p,q,visibleStock,settle,show);
+ const rotate=stage===2?p*560:stage===3?560+p*90:stage===4?650:0;
+ $('topWheel').setAttribute('transform','translate(401 239) rotate('+(-rotate)+')');
+ $('bottomWheel').setAttribute('transform','translate(401 305) rotate('+rotate+')');
+ const r=Math.min(1,p*1.32),fp=stage===4?1-Math.pow(1-r,1.45):0;flight(fp,stage===3||stage===4);
+ $('flightState').textContent=stage===4?(fp>=.997?'Landed':'In flight'):stage===3?'Upward release':'Waiting for release';
+ const percent=finished?100:Math.round((durations.slice(0,stage).reduce((a,b)=>a+b,0)+p*durations[stage])/total*100);
+ $('progress').style.width=percent+'%';$('progressText').textContent=percent+'% complete';document.querySelector('.progress-track').setAttribute('aria-valuenow',percent);
+ $('stock').textContent=stock;$('cycles').textContent=cycles;
+}
+function updateStage(){
+ stageButtons.forEach((b,i)=>{if(i===stage)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ const a=phases[stage];$('explainEyebrow').textContent='Stage '+(stage+1)+' · '+a.name;$('explainTitle').textContent=a.title;$('explainText').textContent=a.text;
+ $('physicsTitle').textContent='Physics · '+a.physics;$('physicsText').textContent=a.principle;$('phase').textContent=a.name;
+ $('prev').disabled=stage===0;$('next').disabled=stage===4;
+}
+function status(label){$('playState').textContent=label;$('play').textContent=playing?'❚❚ Pause':finished?'▶ Next cycle':(t>0||preview||stage>0)?'▶ Play from stage':'▶ Play cycle'}
+function pause(label='Paused · choose a stage or resume'){
+ playing=false;if(raf!==null)cancelAnimationFrame(raf);raf=null;last=null;status(label);
+}
+function enter(n,consume=true){
+ stage=n;t=0;preview=false;finished=false;
+ if(n>=1&&consume&&!consumed&&stock>0){stock--;consumed=true}
+ updateStage();render();if(playing)status('Playing · '+phases[stage].name);
+}
+function done(){
+ finished=true;t=durations[4];cycles++;
+ render();
+ if(stock>0&&$('repeat').checked){consumed=false;enter(0,false);last=null;status('Playing · next virtual shuttle');raf=requestAnimationFrame(tick);return}
+ playing=false;raf=null;last=null;status(stock?'Cycle complete · play the next shuttle':'All shuttles served · reset to replay');
+ $('play').disabled=stock===0;
+}
+function tick(now){
+ if(!playing)return;
+ let dt=last===null?0:Math.min(250,now-last);last=now;t+=dt;
+ if(t>=durations[stage]){
+  if(stage===4){done();return}
+  enter(stage+1,true);
+ }
+ render();raf=requestAnimationFrame(tick);
+}
+function play(){
+ if(playing){pause('Paused · resume the same stage');return}
+ if(finished){if(!stock)return;consumed=false;enter(0,false)}
+ if(!stock&&!consumed){status('Inventory empty · reset to replay');return}
+ if(preview){t=0;preview=false}
+ if(stage>0&&!consumed&&stock>0){stock--;consumed=true}
+ playing=true;last=null;status('Playing · '+phases[stage].name);raf=requestAnimationFrame(tick);
+}
+function inspect(n){
+ if(finished)consumed=false;pause('Stage preview · play to see motion');stage=n;t=durations[n]*(n===0?0:n===4?.56:.50);finished=false;preview=true;
+ updateStage();render();status('Stage preview · play this stage');$('play').disabled=stock===0&&!consumed;
+}
+$('play').onclick=play;$('prev').onclick=()=>inspect(Math.max(0,stage-1));$('next').onclick=()=>inspect(Math.min(4,stage+1));
+stageButtons.forEach((b,i)=>b.onclick=()=>inspect(i));
+$('reset').onclick=()=>{pause();stock=4;cycles=0;consumed=false;preview=false;t=0;stage=0;finished=false;$('play').disabled=false;updateStage();render();status('Paused · choose a stage or play')};
+$('showForces').onchange=render;
+updateStage();render();
+</script>
+</body></html>
